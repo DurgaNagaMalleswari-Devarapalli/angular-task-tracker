@@ -1,59 +1,107 @@
-# TaskTracker
+# Angular Task Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+A responsive task management application built with Angular. This project allows users to organise daily tasks, track completion status, and manage their to-do list through a clean and intuitive interface.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Add Tasks:** Create new tasks with input validation.
+- **Complete Tasks:** Mark tasks as completed or pending.
+- **Delete Tasks:** Remove individual tasks.
+- **Search Tasks:** Filter tasks by title.
+- **Clear Completed:** Remove all completed tasks at once.
+- **Local Storage:** Persist tasks across browser refreshes.
+- **Responsive Design:** Adapted for desktop and mobile screens.
 
-```bash
-ng serve
-```
+## Screenshots
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 1. Empty State
+Displays the application when no tasks have been added.
 
-## Code scaffolding
+![Empty State](screenshots/empty-state.png)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 2. Empty Alert
+Shows the validation message when attempting to add a task without entering a title.
 
-```bash
-ng generate component component-name
-```
+![Empty Alert](screenshots/empty-alert.png)
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 3. Task List
+Displays the overall task management interface with pending and completed tasks.
 
-```bash
-ng generate --help
-```
+![Task List](screenshots/task-list.png)
 
-## Building
+### 4. Pending Tasks
+Shows the pending tasks section and its task management controls.
 
-To build the project run:
+![Pending Tasks](screenshots/pending-tasks.png)
 
-```bash
-ng build
-```
+### 5. Search Functionality
+Demonstrates filtering tasks based on the entered search keyword.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+![Search Functionality](screenshots/search-functionality.png)
 
-## Running unit tests
+## Technologies Used
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Angular
+- TypeScript
+- HTML5
+- CSS3
+- Bootstrap 5
+- Bootstrap Icons
+- Browser Local Storage
 
-```bash
-ng test
-```
+## Getting Started
 
-## Running end-to-end tests
+### Prerequisites
 
-For end-to-end (e2e) testing, run:
+- Node.js
+- npm
+- Angular CLI
 
-```bash
-ng e2e
-```
+### Installation
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+1. Clone the repository:
 
-## Additional Resources
+   ```bash
+   git clone https://github.com/DurgaNagaMalleswari-Devarapalli/angular-task-tracker.git
+   ```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+2. Navigate to the project directory:
+
+   ```bash
+   cd angular-task-tracker
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Start the development server:
+
+   ```bash
+   ng serve
+   ```
+
+5. Open your browser at `http://localhost:4200/`.
+
+## What I Learned
+
+- Building standalone Angular components.
+- Working with TypeScript interfaces.
+- Managing reactive UI state using Angular Signals.
+- Using computed signals for filtering tasks.
+- Implementing CRUD operations.
+- Using Angular services for application logic and Local Storage.
+- Creating responsive layouts.
+
+## Future Improvements
+
+- Edit existing tasks.
+- Add task categories and priority levels.
+- Add due dates and sorting options.
+- Introduce automated unit tests.
+
+---
+
+**Developed as a frontend portfolio project.**
