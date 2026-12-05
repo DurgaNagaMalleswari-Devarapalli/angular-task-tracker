@@ -9,4 +9,9 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('Task-Tracker');
+  constructor() {
+   // console.log(this.title());
+    this.title.set('My Task Tracker');
+     //console.log(this.title());
+  }
 }

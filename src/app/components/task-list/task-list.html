@@ -1,0 +1,122 @@
+<div class="taskListContainer">
+    <div class="taskListHeader">
+        <h3>List of Tasks:</h3>
+        <div class="searchBox">
+            <input type="text" id="tasksearchbox" 
+                placeholder="Search Tasks" 
+                [ngModel]="searchText()"
+                (ngModelChange)="searchText.set($event)"
+            />
+            @if (searchText()) {
+                <button type="button" class="clearSearch"
+                    (click)="searchText.set('')">
+                    <i class="bi bi-x-circle-fill"></i>
+                </button>
+            } @else {
+                <i class="bi bi-search searchIcon"></i>
+            }
+        </div>
+    </div>
+    
+    <div class="addTask">
+        <label for="newTask">New task: </label>
+        <!-- Two-way data binding to bind the input value to the newTaskTitle property in the component -->
+        <input 
+            type="text"
+            id="newTask"
+            placeholder="Enter a new task"
+            [(ngModel)]="newTaskTitle" 
+        />
+        <button (click)="addNewTask()">
+            <i class="bi bi-plus-lg"></i>
+            Add Task
+        </button>
+    </div>
+    @if(taskList().length === 0){
+        <h4 class="noTasksAdded">You have no tasks.</h4>
+        <p>Add your first task using the input above.</p>
+    } @else {   
+        @if(searchText().trim() !== '' && pendingTasks().length === 0 && completedTasks().length === 0){
+            <h4 class="noTasks">No matching tasks found.</h4>
+            <p>Try another search term.</p>
+        } @else {
+            <div class="taskList">
+                
+                <div class="pendingTasks">
+                    <h2>Pending Tasks</h2>
+
+                    @if(pendingTasks().length >0){
+                        @for (task of pendingTasks(); track task.id) {
+                            <div class="taskItem">
+                                <div class="taskInfo">
+                                    <!-- Bind the checkbox to the completed status of the task
+                                        Call the markCompleted method when the checkbox state changes -->
+                                    <input 
+                                        type="checkbox" 
+                                        [checked]="task.completed"  
+                                        (change)="markCompleted(task)" 
+                                    />
+                                    <!-- Apply the taskCompletedTitle class if the task is completed
+                                        Display the task id and title -->
+                                    <p [class.taskCompletedTitle]="task.completed"> 
+                                        {{task.title }} 
+                                    </p>
+                                </div>
+                                
+                                <button class="deleteButton" 
+                                    (click)="deleteTask(task.id)">
+                                    <i class="bi bi-trash3"></i>
+                                     Delete
+                                </button>
+                            </div>            
+                        }
+                    } @else {
+                        <p class="noTasks">You have no pending tasks.</p>
+                    }
+                </div>
+
+                <div class="completedTasks">
+                    <div class="sectionHeader">
+                        <h2>Completed Tasks</h2>
+                        <button class="clearButton" 
+                            (click)="clearCompletedTasks()"
+                            [disabled]="completedTasks().length === 0">
+                            <i class="bi bi-check2-all"></i>
+                            Clear Completed
+                        </button>
+                    </div>
+
+                    @if(completedTasks().length >0){
+                        
+                        @for (task of completedTasks(); track task.id) {
+                            <div class="taskItem">
+                                <div class="taskInfo">
+                                    <!-- Bind the checkbox to the completed status of the task
+                                        Call the markCompleted method when the checkbox state changes -->
+                                    <input 
+                                        type="checkbox" 
+                                        [checked]="task.completed"  
+                                        (change)="markCompleted(task)" 
+                                    />
+                                    <!-- Apply the taskCompletedTitle class if the task is completed
+                                        Display the task id and title -->
+                                    <p [class.taskCompletedTitle]="task.completed"> 
+                                        {{task.title }} 
+                                    </p>
+                                </div>
+                               
+                                <button class="deleteButton" (click)="deleteTask(task.id)">
+                                    <i class="bi bi-trash3"></i> 
+                                    Delete
+                                </button>
+                            </div>            
+                        }
+                    } @else {
+                        <p class="noTasks">You have no completed tasks.</p>
+                    }
+                </div>
+
+            </div>
+        }
+    }
+</div>
